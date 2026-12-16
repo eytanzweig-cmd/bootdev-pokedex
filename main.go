@@ -1,5 +1,8 @@
 package main
 
 func main() {
-	startRepl()
+	cfg := config{
+		cmdRegistry: getCommands(),
+	}
+	startRepl(&cfg)
 }

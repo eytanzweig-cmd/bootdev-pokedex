@@ -4,18 +4,21 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"slices"
 	"strings"
 )
+
+type config struct {
+	cmdRegistry map[string]cliCommand
+}
 
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(cfg *config) error
 }
 
 func getCommands() map[string]cliCommand {
-		return map[string]cliCommand {
+	return map[string]cliCommand{
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
@@ -32,15 +35,13 @@ func getCommands() map[string]cliCommand {
 func cleanInput(text string) []string {
 	text = strings.ToLower(text)
 
-	wordList := strings.Split(text, " ")
-
-	wordList = slices.DeleteFunc(wordList, func(w string) bool { return w == "" })
+	wordList := strings.Fields(text)
 
 	return wordList
 
 }
 
-func startRepl() {
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 
@@ -52,9 +53,9 @@ func startRepl() {
 
 		if len(wordList) > 0 {
 			cmd := wordList[0]
-			cmdDetails, ok := getCommands()[cmd]
+			cmdDetails, ok := cfg.cmdRegistry[cmd]
 			if ok {
-				err := cmdDetails.callback()
+				err := cmdDetails.callback(cfg)
 				if err != nil {
 					fmt.Println("Error:", err)
 				}
