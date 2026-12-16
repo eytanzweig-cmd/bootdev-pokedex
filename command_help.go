@@ -10,7 +10,7 @@ func commandHelp(cfg *config) error {
 	fmt.Println()
 
 	for _, cmd := range cfg.cmdRegistry {
-		fmt.Println(cmd.name, ": ", cmd.description)
+		fmt.Printf("%s: %s\n", cmd.name, cmd.description)
 	}
 	// return statement just to avoid error marking
 	return nil

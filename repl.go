@@ -7,10 +7,6 @@ import (
 	"strings"
 )
 
-type config struct {
-	cmdRegistry map[string]cliCommand
-}
-
 type cliCommand struct {
 	name        string
 	description string
@@ -28,6 +24,16 @@ func getCommands() map[string]cliCommand {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    commandHelp,
+		},
+		"map": {
+			name:        "map",
+			description: "Display the next 20 areas in the Pokemon world",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Display the previous 20 areas in the Pokemon world",
+			callback:    commandMapb,
 		},
 	}
 }
