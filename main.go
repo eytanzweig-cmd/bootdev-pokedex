@@ -10,7 +10,7 @@ func main() {
 	cfg := config{
 		landAreaNext: "https://pokeapi.co/api/v2/location-area",
 		landAreaPrev: "",
-		cmdRegistry:    getCommands(),
+		cmdRegistry:  getCommands(),
 	}
 	startRepl(&cfg)
 
