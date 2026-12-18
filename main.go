@@ -13,7 +13,7 @@ type config struct {
 	landAreaPrev string
 	cmdRegistry  map[string]cliCommand
 	client       *http.Client
-	cache        pokecache.Cache
+	cache        *pokecache.Cache
 }
 
 func main() {
@@ -24,7 +24,7 @@ func main() {
 		landAreaPrev: "",
 		cmdRegistry:  getCommands(),
 		client:       &newclient,
-		cache:        newcache,
+		cache:        &newcache,
 	}
 	startRepl(&cfg)
 
