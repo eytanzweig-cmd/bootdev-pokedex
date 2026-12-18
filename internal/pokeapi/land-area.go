@@ -16,7 +16,7 @@ type LocArea struct {
 	} `json:"results"`
 }
 
-func GetLocAreaData(client http.Client, url string) (string, string, []string) {
+func GetLocAreaData(client *http.Client, url string) (string, string, []string) {
 	rawData := MakeAPIGet(client, url)
 
 	locArea := LocArea{}

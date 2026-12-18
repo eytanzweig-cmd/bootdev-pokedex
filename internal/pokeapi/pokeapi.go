@@ -11,7 +11,7 @@ func NewClient() http.Client {
 	return http.Client{Timeout: 10 * time.Second}
 }
 
-func MakeAPIGet(client http.Client, url string) []byte {
+func MakeAPIGet(client *http.Client, url string) []byte {
 	req, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
 		fmt.Println("Error:", err)
