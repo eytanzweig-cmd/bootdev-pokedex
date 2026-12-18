@@ -7,7 +7,7 @@ import (
 )
 
 func commandMap(cfg *config) error {
-	next, prev, areaList := pokeapi.GetLocAreaData(cfg.client, cfg.landAreaNext)
+	next, prev, areaList := pokeapi.GetLocAreaData(cfg.client, cfg.cache, cfg.landAreaNext)
 
 	cfg.landAreaNext = next
 	cfg.landAreaPrev = prev
@@ -25,7 +25,7 @@ func commandMapb(cfg *config) error {
 		fmt.Println("you're on the first page")
 		return nil
 	}
-	next, prev, areaList := pokeapi.GetLocAreaData(cfg.client, cfg.landAreaPrev)
+	next, prev, areaList := pokeapi.GetLocAreaData(cfg.client, cfg.cache, cfg.landAreaPrev)
 
 	cfg.landAreaNext = next
 	cfg.landAreaPrev = prev
