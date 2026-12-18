@@ -18,12 +18,16 @@ type Cache struct {
 func (c *Cache) reapLoop(interval time.Duration) {
 	ticker := time.NewTicker(interval)
 	for range ticker.C {
-		c.mut.Lock()
-		defer c.mut.Unlock()
-		for k, v := range c.storage {
-			if time.Now().After((v.createdAt.Add(interval))) {
-				delete(c.storage, k)
-			}
+		c.reap(time.Now().UTC(), interval)
+	}
+}
+
+func (c *Cache) reap(now time.Time, last time.Duration) {
+	c.mut.Lock()
+	defer c.mut.Unlock()
+	for k, v := range c.storage {
+		if v.createdAt.Before(now.Add(-last)) {
+			delete(c.storage, k)
 		}
 	}
 }
