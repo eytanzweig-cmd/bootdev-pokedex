@@ -2,11 +2,12 @@ package main
 
 import (
 	"fmt"
+
 	"github.com/eytanzweig-cmd/bootdev-pokedex/internal/pokeapi"
 )
 
 func commandMap(cfg *config) error {
-	next, prev, areaList := pokeapi.GetLocAreaData(cfg.landAreaNext)
+	next, prev, areaList := pokeapi.GetLocAreaData(cfg.client, cfg.landAreaNext)
 
 	cfg.landAreaNext = next
 	cfg.landAreaPrev = prev
@@ -14,7 +15,6 @@ func commandMap(cfg *config) error {
 	for i := range areaList {
 		fmt.Println(areaList[i])
 	}
-
 
 	// return statement just to avoid error marking
 	return nil
@@ -25,7 +25,7 @@ func commandMapb(cfg *config) error {
 		fmt.Println("you're on the first page")
 		return nil
 	}
-	next, prev, areaList := pokeapi.GetLocAreaData(cfg.landAreaPrev)
+	next, prev, areaList := pokeapi.GetLocAreaData(cfg.client, cfg.landAreaPrev)
 
 	cfg.landAreaNext = next
 	cfg.landAreaPrev = prev

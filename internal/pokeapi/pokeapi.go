@@ -7,10 +7,11 @@ import (
 	"time"
 )
 
-func MakeAPIGet(url string) []byte {
+func NewClient() http.Client {
+	return http.Client{Timeout: 10 * time.Second}
+}
 
-	client := &http.Client{Timeout: 10 * time.Second}
-
+func MakeAPIGet(client http.Client, url string) []byte {
 	req, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
 		fmt.Println("Error:", err)
@@ -34,7 +35,7 @@ func MakeAPIGet(url string) []byte {
 	if err != nil {
 		fmt.Println("Error:", err)
 		return []byte{}
-		}
+	}
 
 	return body
 }

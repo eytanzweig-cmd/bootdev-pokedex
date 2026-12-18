@@ -1,8 +1,9 @@
 package pokeapi
 
 import (
-	"fmt"
 	"encoding/json"
+	"fmt"
+	"net/http"
 )
 
 type LocArea struct {
@@ -15,18 +16,18 @@ type LocArea struct {
 	} `json:"results"`
 }
 
-func GetLocAreaData(url string) (string, string, []string) {
-	rawData := MakeAPIGet(url)
+func GetLocAreaData(client http.Client, url string) (string, string, []string) {
+	rawData := MakeAPIGet(client, url)
 
 	locArea := LocArea{}
 	err := json.Unmarshal(rawData, &locArea)
 	if err != nil {
-    fmt.Println(err)
+		fmt.Println(err)
 	}
 
-	results := make([]string,0)
+	results := make([]string, 0)
 	for i := range locArea.Results {
-		results = append(results,locArea.Results[i].Name)
+		results = append(results, locArea.Results[i].Name)
 	}
 	return locArea.Next, locArea.Previous, results
 }
