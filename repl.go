@@ -10,7 +10,7 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(cfg *config) error
+	callback    func(cfg *config, param []string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -35,6 +35,11 @@ func getCommands() map[string]cliCommand {
 			description: "Display the previous 20 areas in the Pokemon world",
 			callback:    commandMapb,
 		},
+		"explore": {
+			name:        "explore <area>",
+			description: "Display all the pokenmon found in <area>",
+			callback:    commandExplore,
+		},
 	}
 }
 
@@ -57,11 +62,18 @@ func startRepl(cfg *config) {
 
 		wordList := cleanInput(scanner.Text())
 
+
 		if len(wordList) > 0 {
 			cmd := wordList[0]
+			params := make([]string,0)
+			if len(wordList) > 1 {
+				params = wordList[1:len(wordList)]
+			}
+
 			cmdDetails, ok := cfg.cmdRegistry[cmd]
+
 			if ok {
-				err := cmdDetails.callback(cfg)
+				err := cmdDetails.callback(cfg, params)
 				if err != nil {
 					fmt.Println("Error:", err)
 				}
