@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"time"
+	"github.com/eytanzweig-cmd/bootdev-pokedex/internal/pokecache"
 )
 
 func NewClient() http.Client {
@@ -34,4 +35,21 @@ func MakeAPIGet(client *http.Client, url string) ([]byte, error) {
 	}
 
 	return body, nil
+}
+
+// Get raw data from either cache or API call
+func getData(client *http.Client, cache *pokecache.Cache, url string) ([]byte, error) {
+	// Get data from cache if it's there
+	rawData, found := cache.Get(url)
+
+	var err error = nil
+	// If it's not there, make an API call and cache it
+	if !found {
+		rawData, err = MakeAPIGet(client, url)
+		if err == nil {
+			cache.Add(url, rawData)
+		}
+	}
+
+	return rawData, err
 }
