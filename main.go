@@ -14,17 +14,20 @@ type config struct {
 	cmdRegistry  map[string]cliCommand
 	client       *http.Client
 	cache        *pokecache.Cache
+	pokeDex      *map[string]pokeapi.Pokemon
 }
 
 func main() {
-	newclient := pokeapi.NewClient()
-	newcache := pokecache.NewCache(time.Minute * 5)
+	newClient := pokeapi.NewClient()
+	newCache := pokecache.NewCache(time.Minute * 5)
+	newPokeDex := make(map[string]pokeapi.Pokemon, 0)
 	cfg := config{
 		landAreaNext: "https://pokeapi.co/api/v2/location-area",
 		landAreaPrev: "",
 		cmdRegistry:  getCommands(),
-		client:       &newclient,
-		cache:        &newcache,
+		client:       &newClient,
+		cache:        &newCache,
+		pokeDex:      &newPokeDex,
 	}
 	startRepl(&cfg)
 

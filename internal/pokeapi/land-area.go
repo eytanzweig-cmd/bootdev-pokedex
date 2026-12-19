@@ -3,6 +3,7 @@ package pokeapi
 import (
 	"encoding/json"
 	"net/http"
+
 	"github.com/eytanzweig-cmd/bootdev-pokedex/internal/pokecache"
 )
 
@@ -70,8 +71,7 @@ type LocAreaDetail struct {
 	} `json:"pokemon_encounters"`
 }
 
-
-func GetLocAreaDetail(client *http.Client, cache *pokecache.Cache, url string) ([]string, error) {
+func GetLocAreaDetails(client *http.Client, cache *pokecache.Cache, url string) ([]string, error) {
 	rawData, err := getData(client, cache, url)
 	if err != nil {
 		return []string{}, err

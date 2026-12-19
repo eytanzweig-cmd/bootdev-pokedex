@@ -40,6 +40,11 @@ func getCommands() map[string]cliCommand {
 			description: "Display all the pokenmon found in <area>",
 			callback:    commandExplore,
 		},
+		"catch": {
+			name:        "catch <pokemon>",
+			description: "Try to catch <pokemon>",
+			callback:    commandCatch,
+		},
 	}
 }
 
@@ -62,10 +67,9 @@ func startRepl(cfg *config) {
 
 		wordList := cleanInput(scanner.Text())
 
-
 		if len(wordList) > 0 {
 			cmd := wordList[0]
-			params := make([]string,0)
+			params := make([]string, 0)
 			if len(wordList) > 1 {
 				params = wordList[1:len(wordList)]
 			}
